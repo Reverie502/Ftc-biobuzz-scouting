@@ -1,0 +1,8 @@
+{
+  "name": "ftc-alliance-scout",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

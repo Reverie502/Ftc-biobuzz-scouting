@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f1">
+    <meta name="description" content="A minimal FTC BioBuzz scouting checklist for teams, match notes, and alliance decisions.">
+    <title>BioBuzz Scout — FTC scouting</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="BioBuzz Scout home">
+        <span class="wordmark-icon" aria-hidden="true">F</span>
+        <span class="wordmark-copy">BIOBUZZ <span>2026–27</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Views">
+        <button class="nav-button is-current" type="button" data-view="scout" aria-current="page">Scout</button>
+        <button class="nav-button" type="button" data-view="teams">Teams</button>
+        <button class="nav-button" type="button" data-view="compare">Compare <span id="compare-count" class="nav-count">0</span></button>
+      </nav>
+      <div class="privacy-note"><span class="status-dot" aria-hidden="true"></span>Saved on this device</div>
+    </header>
+
+    <main class="page-shell">
+      <p class="live-status" id="live-status" role="status" aria-live="polite"></p>
+
+      <section class="view-panel" id="view-scout" aria-label="Scout team">
+        <form id="scout-form">
+          <input type="hidden" name="recordId">
+          <div class="entry-fields">
+            <label class="field team-number-field">
+              <span>Team number</span>
+              <input name="teamNumber" type="text" inputmode="numeric" maxlength="8" placeholder="00000" required>
+            </label>
+            <label class="field event-field">
+              <span>Event</span>
+              <input name="event" type="text" maxlength="80" placeholder="Event name" required>
+            </label>
+            <label class="field">
+              <span>Match</span>
+              <input name="match" type="number" min="1" max="999" placeholder="—" required>
+            </label>
+            <label class="field">
+              <span>Team name</span>
+              <input name="teamName" type="text" maxlength="80" placeholder="Optional">
+            </label>
+            <label class="field">
+              <span>Alliance</span>
+              <select name="alliance">
+                <option value="">Not noted</option>
+                <option value="Red">Red</option>
+                <option value="Blue">Blue</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Scouted by</span>
+              <input name="scout" type="text" maxlength="40" placeholder="Initials">
+            </label>
+          </div>
+
+          <div class="capability-grid" role="group" aria-label="Observed BioBuzz robot capabilities">
+            <label class="capability-check"><input type="checkbox" name="capabilities" value="Drive"><span>Drive</span></label>
+            <label class="capability-check"><input type="checkbox" name="capabilities" value="Launch yellow Pollen"><span><i class="piece-dot pollen" aria-hidden="true"></i>Launch yellow Pollen</span></label>
+            <label class="capability-check"><input type="checkbox" name="capabilities" value="Launch red Nectar"><span><i class="piece-dot nectar-red" aria-hidden="true"></i>Launch red Nectar</span></label>
+            <label class="capability-check"><input type="checkbox" name="capabilities" value="Launch blue Nectar"><span><i class="piece-dot nectar-blue" aria-hidden="true"></i>Launch blue Nectar</span></label>
+          </div>
+
+          <div class="performance-fields">
+            <label class="field">
+              <span>Auto points</span>
+              <input name="autoPoints" type="number" min="0" max="999" inputmode="numeric" placeholder="—">
+            </label>
+            <label class="field">
+              <span>Auto consistency</span>
+              <select name="autoConsistency">
+                <option value="">Not seen</option>
+                <option value="1">1 · Unreliable</option>
+                <option value="2">2 · Inconsistent</option>
+                <option value="3">3 · Usually works</option>
+                <option value="4">4 · Reliable</option>
+                <option value="5">5 · Repeatable</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Match points</span>
+              <input name="matchPoints" type="number" min="0" max="999" inputmode="numeric" placeholder="—">
+            </label>
+            <label class="field">
+              <span>Cycles</span>
+              <input name="cycles" type="number" min="0" max="99" inputmode="numeric" placeholder="—">
+            </label>
+            <label class="field">
+              <span>Endgame</span>
+              <select name="endgame">
+                <option value="">Not noted</option>
+                <option value="None">None</option>
+                <option value="Partial">Partial</option>
+                <option value="Complete">Complete</option>
+              </select>
+            </label>
+            <label class="check-row"><input type="checkbox" name="autoMobility"><span>Auto mobility</span></label>
+            <label class="check-row"><input type="checkbox" name="autoPark"><span>Auto park</span></label>
+            <label class="field">
+              <span>Penalties</span>
+              <input name="penalties" type="number" min="0" max="99" inputmode="numeric" placeholder="0">
+            </label>
+          </div>
+
+          <label class="field notes-field">
+            <span>Notes</span>
+            <textarea name="notes" rows="2" maxlength="1200" placeholder="Anything worth remembering…"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" id="save-button">Save</button>
+            <button class="button button-quiet" type="button" id="clear-form">Clear</button>
+            <button class="text-button" type="button" data-go-view="teams">Teams <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+
+        <section class="recent-section" aria-label="Recent observations">
+          <div class="recent-toolbar">
+            <span class="record-count" id="record-count"></span>
+            <button class="text-button" type="button" data-go-view="teams">All teams <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Recent observations">
+              <thead class="sr-only"><tr><th scope="col">Team</th><th scope="col">Event and match</th><th scope="col">Autonomous points</th><th scope="col">Match points</th><th scope="col">Endgame</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="recent-body"></tbody>
+            </table>
+            <div class="empty-state" id="recent-empty"><span class="empty-rule"></span><p>No observations yet.</p></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view-panel" id="view-teams" aria-label="Teams" hidden>
+        <div class="toolbar">
+          <label class="field toolbar-search"><span class="sr-only">Search teams</span><input id="team-search" type="search" placeholder="Search teams or events"></label>
+          <span class="toolbar-count" id="team-count"></span>
+          <button class="button button-outline" id="export-button" type="button">Download Excel</button>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="Scouted teams">
+            <thead class="sr-only"><tr><th scope="col">Compare</th><th scope="col">Team</th><th scope="col">Event</th><th scope="col">Observations</th><th scope="col">Average autonomous points</th><th scope="col">Average match points</th><th scope="col">Capabilities</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="teams-body"></tbody>
+          </table>
+          <div class="empty-state" id="teams-empty"><span class="empty-rule"></span><p>No teams yet.</p></div>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-compare" aria-label="Compare teams" hidden>
+        <div class="compare-toolbar">
+          <button class="text-button" type="button" data-go-view="teams">Choose teams <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="comparison-wrap" id="comparison-content"></div>
+        <div class="empty-state compare-empty" id="compare-empty">
+          <span class="empty-rule"></span>
+          <p>No teams selected.</p>
+          <span>Choose two teams to compare.</span>
+          <button class="button button-outline" type="button" data-go-view="teams">Teams</button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>BioBuzz · 2026–27</span>
+        <a href="https://ftc-resources.firstinspires.org/ftc/game" target="_blank" rel="noreferrer">FIRST game materials</a>
+      </footer>
+    </main>
+  </body>
+</html>
