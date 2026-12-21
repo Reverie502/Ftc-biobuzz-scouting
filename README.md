@@ -2,9 +2,11 @@
 
 A lightweight scouting notebook for FTC drive teams. Record what you see, compare partners using the matches you have, and keep a portable copy of your event notes.
 
+The season checklist follows official FIRST terminology: BIOBUZZ™ is the 2026–2027 FTC game; its yellow scoring elements are POLLEN and its red and blue scoring elements are NECTAR. The game overview describes robots collecting and launching these elements. See the [official season materials](https://ftc-resources.firstinspires.org/ftc/game) and [BIOBUZZ competition manual](https://ftc-resources.firstinspires.org/ftc/game/cm-html).
+
 ## What it does
 
-- Records team capabilities, autonomous and match performance, endgame results, and written notes.
+- Checks off driving and launching yellow POLLEN, red NECTAR, and blue NECTAR; records autonomous and match performance, endgame results, and written notes.
 - Keeps multiple observations grouped by event and team, with averages for comparison.
 - Lets you copy an observation as plain text or download every saved observation as a true `.xlsx` workbook.
 - Stores data in this browser only. There is no account, server, or automatic sync between devices.

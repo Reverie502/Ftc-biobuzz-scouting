@@ -104,6 +104,7 @@ function actionButton(label, action, id, danger = false) {
 function renderRecent() {
   recentBody.replaceChildren();
   const recent = newestFirst(records).slice(0, 6);
+  document.querySelector("#record-count").textContent = `${records.length} ${records.length === 1 ? "observation" : "observations"}`;
   document.querySelector("#recent-empty").classList.toggle("is-visible", recent.length === 0);
 
   for (const record of recent) {
@@ -215,7 +216,7 @@ function renderComparison() {
   const notes = element("div", "comparison-note-grid");
   for (const team of teams) {
     const note = element("article", "note-card");
-    note.append(element("h3", "", formatTeamName(team)));
+    note.append(element("span", "team-primary", formatTeamName(team)));
     note.append(element("span", "team-secondary", `${team.event} · latest match ${team.latest.match}`));
     note.append(element("p", "", team.latest.notes || "No written notes yet."));
     notes.append(note);
