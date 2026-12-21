@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f1">
+    <meta name="description" content="A practical FTC team scouting notebook for events, matches, and alliance decisions.">
+    <title>Alliance Scout — FTC scouting</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="Alliance Scout home">
+        <span class="wordmark-icon" aria-hidden="true">F</span>
+        <span><strong>Alliance Scout</strong><small>FTC field notes</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-button is-current" type="button" data-view="scout" aria-current="page">Scout</button>
+        <button class="nav-button" type="button" data-view="teams">Teams</button>
+        <button class="nav-button" type="button" data-view="compare">Compare <span id="compare-count" class="nav-count">0</span></button>
+      </nav>
+      <div class="privacy-note"><span class="status-dot" aria-hidden="true"></span>Saved on this device</div>
+    </header>
+
+    <main class="page-shell">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">FTC COMPETITION NOTEBOOK</p>
+          <h1>Scout with a little more signal.</h1>
+          <p class="intro-copy">A calm place to record what robots do, then choose who to build an alliance with.</p>
+        </div>
+        <div class="intro-mark" aria-hidden="true"><span>01</span><span>FIELD NOTES</span></div>
+      </div>
+
+      <p class="live-status" id="live-status" role="status" aria-live="polite"></p>
+
+      <section class="view-panel" id="view-scout" aria-labelledby="scout-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">NEW OBSERVATION</p>
+            <h2 id="scout-heading">Scout a team</h2>
+          </div>
+          <p class="section-aside">Keep it useful. You can edit or remove a note later.</p>
+        </div>
+
+        <form id="scout-form">
+          <input type="hidden" name="recordId">
+          <div class="form-section">
+            <h3>Match details</h3>
+            <div class="field-grid field-grid-six">
+              <label class="field span-two">
+                <span>Event</span>
+                <input name="event" type="text" maxlength="80" placeholder="e.g. Northside Qualifier" required>
+              </label>
+              <label class="field">
+                <span>Team number</span>
+                <input name="teamNumber" type="text" inputmode="numeric" maxlength="8" placeholder="12345" required>
+              </label>
+              <label class="field span-two">
+                <span>Team name</span>
+                <input name="teamName" type="text" maxlength="80" placeholder="Optional">
+              </label>
+              <label class="field">
+                <span>Match</span>
+                <input name="match" type="number" min="1" max="999" placeholder="12" required>
+              </label>
+              <label class="field">
+                <span>Alliance</span>
+                <select name="alliance">
+                  <option value="">Not noted</option>
+                  <option value="Red">Red</option>
+                  <option value="Blue">Blue</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Scouted by</span>
+                <input name="scout" type="text" maxlength="40" placeholder="Initials">
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-heading compact-heading">
+              <div><h3>Robot capabilities</h3><p class="field-help">Check what you saw, not what you assume.</p></div>
+            </div>
+            <div class="capability-grid">
+              <fieldset class="capability-group">
+                <legend>Movement &amp; control</legend>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Mecanum drive"><span>Mecanum drive</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Tank drive"><span>Tank drive</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Consistent localization"><span>Consistent localization</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Smooth driver control"><span>Smooth driver control</span></label>
+              </fieldset>
+              <fieldset class="capability-group">
+                <legend>Game piece handling</legend>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Floor pickup"><span>Floor pickup</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Human-player station"><span>Human-player station</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Multiple piece types"><span>Multiple piece types</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Reliable scoring"><span>Reliable scoring</span></label>
+              </fieldset>
+              <fieldset class="capability-group">
+                <legend>Autonomous &amp; endgame</legend>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Autonomous routine"><span>Autonomous routine</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Repeatable autonomous"><span>Repeatable autonomous</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Endgame mechanism"><span>Endgame mechanism</span></label>
+                <label class="check-row"><input type="checkbox" name="capabilities" value="Quick reset between matches"><span>Quick reset between matches</span></label>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Performance</h3>
+            <div class="field-grid field-grid-four">
+              <label class="field">
+                <span>Auto points</span>
+                <input name="autoPoints" type="number" min="0" max="999" inputmode="numeric" placeholder="—">
+              </label>
+              <label class="field">
+                <span>Auto consistency</span>
+                <select name="autoConsistency">
+                  <option value="">Not seen</option>
+                  <option value="1">1 · Unreliable</option>
+                  <option value="2">2 · Inconsistent</option>
+                  <option value="3">3 · Usually works</option>
+                  <option value="4">4 · Reliable</option>
+                  <option value="5">5 · Repeatable</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Match points</span>
+                <input name="matchPoints" type="number" min="0" max="999" inputmode="numeric" placeholder="—">
+              </label>
+              <label class="field">
+                <span>Cycles</span>
+                <input name="cycles" type="number" min="0" max="99" inputmode="numeric" placeholder="—">
+              </label>
+              <label class="field">
+                <span>Endgame</span>
+                <select name="endgame">
+                  <option value="">Not noted</option>
+                  <option value="None">None</option>
+                  <option value="Partial">Partial</option>
+                  <option value="Complete">Complete</option>
+                </select>
+              </label>
+              <label class="check-row standalone-check"><input type="checkbox" name="autoMobility"><span>Auto mobility</span></label>
+              <label class="check-row standalone-check"><input type="checkbox" name="autoPark"><span>Auto park</span></label>
+              <label class="field">
+                <span>Penalties</span>
+                <input name="penalties" type="number" min="0" max="99" inputmode="numeric" placeholder="0">
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section notes-section">
+            <label class="field">
+              <span>What stood out?</span>
+              <textarea name="notes" rows="3" maxlength="1200" placeholder="Driver habits, reliability, cycle pace, anything a partner should know…"></textarea>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" id="save-button">Save observation</button>
+            <button class="button button-quiet" type="button" id="clear-form">Clear form</button>
+            <span class="form-footnote">Your notes stay in this browser.</span>
+          </div>
+        </form>
+
+        <section class="recent-section" aria-labelledby="recent-heading">
+          <div class="section-heading compact-heading">
+            <div><p class="eyebrow">LATEST</p><h2 id="recent-heading">Recent observations</h2></div>
+            <button class="text-button" type="button" data-go-view="teams">All teams <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Team</th><th scope="col">Event · match</th><th scope="col">Auto</th><th scope="col">Match</th><th scope="col">Endgame</th><th scope="col" class="action-column">Actions</th></tr></thead>
+              <tbody id="recent-body"></tbody>
+            </table>
+            <div class="empty-state" id="recent-empty"><span class="empty-rule"></span><p>No observations yet.</p><span>After your first match, it will show up here.</span></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view-panel" id="view-teams" aria-labelledby="teams-heading" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR EVENT NOTES</p><h2 id="teams-heading">Teams</h2></div>
+          <button class="button button-outline" id="export-button" type="button">Download Excel sheet</button>
+        </div>
+        <p class="section-description">Averages are based on the matches you recorded. Select teams to compare them side by side.</p>
+        <div class="toolbar">
+          <label class="field toolbar-search"><span class="sr-only">Search teams</span><input id="team-search" type="search" placeholder="Search number, name, or event"></label>
+          <span class="toolbar-count" id="team-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col" class="select-column">Compare</th><th scope="col">Team</th><th scope="col">Event</th><th scope="col">Scouted</th><th scope="col">Avg auto</th><th scope="col">Avg match</th><th scope="col">Capabilities</th><th scope="col" class="action-column">Latest</th></tr></thead>
+            <tbody id="teams-body"></tbody>
+          </table>
+          <div class="empty-state" id="teams-empty"><span class="empty-rule"></span><p>Nothing to compare yet.</p><span>Add a scouting observation to start your event notebook.</span></div>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-compare" aria-labelledby="compare-heading" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">ALLIANCE PLANNING</p><h2 id="compare-heading">Compare partners</h2></div>
+          <button class="text-button" type="button" data-go-view="teams">Choose teams <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="section-description">A quick read across the teams you selected. Use the notes below the table for the details behind the numbers.</p>
+        <div class="comparison-wrap" id="comparison-content"></div>
+        <div class="empty-state compare-empty" id="compare-empty"><span class="empty-rule"></span><p>No teams selected.</p><span>Choose two or more teams from the Teams tab to compare potential partners.</span><button class="button button-outline" type="button" data-go-view="teams">Go to teams</button></div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Alliance Scout <span aria-hidden="true">·</span> made for the drive team</span>
+        <span>Export a workbook anytime to keep a copy.</span>
+      </footer>
+    </main>
+  </body>
+</html>
