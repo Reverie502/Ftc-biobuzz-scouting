@@ -7,7 +7,7 @@ const observation = (overrides = {}) => makeRecord({
   teamNumber: "12345",
   teamName: "Gear Cats",
   match: 4,
-  capabilities: ["Floor pickup", "Floor pickup"],
+  capabilities: ["Drive", "Launch yellow Pollen", "Launch red Nectar", "Launch blue Nectar", "Drive"],
   autoPoints: "12",
   matchPoints: "78",
   notes: "Quick and consistent.",
@@ -20,7 +20,7 @@ test("makeRecord normalizes form values and rejects invalid required fields", ()
   assert.equal(record.teamNumber, "12345");
   assert.equal(record.match, 4);
   assert.equal(record.autoPoints, 12);
-  assert.deepEqual(record.capabilities, ["Floor pickup"]);
+  assert.deepEqual(record.capabilities, ["Drive", "Launch yellow Pollen", "Launch red Nectar", "Launch blue Nectar"]);
   assert.throws(() => makeRecord({ event: "", teamNumber: "12345", match: 1 }), /event name/);
   assert.throws(() => makeRecord({ event: "Northside", teamNumber: "12345", match: 0 }), /whole number/);
   assert.throws(() => makeRecord({ event: "Northside", teamNumber: "12345", match: 1, autoPoints: "-2" }), /non-negative/);
@@ -57,5 +57,6 @@ test("copy summary includes robot observations and notes as readable text", () =
   const summary = formatRecordText(observation({ alliance: "Blue", scout: "DT", autoMobility: true }));
   assert.match(summary, /12345 · Gear Cats — Northside/);
   assert.match(summary, /Match 4 · Blue alliance · scouted by DT/);
+  assert.match(summary, /Launch yellow Pollen, Launch red Nectar, Launch blue Nectar/);
   assert.match(summary, /Quick and consistent\./);
 });
